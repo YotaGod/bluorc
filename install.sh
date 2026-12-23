@@ -308,7 +308,7 @@ while IFS=$'\t' read -r kind id status rec rec_note repo branch raw_base path al
       OPTIONAL_IDS+=("$id")
     fi
   fi
-done < <(parse_registry "$REGISTRY_FILE")
+done < <(parse_registry "$REGISTRY_FILE" | tr -d '\r')
 
 SELECTED_IDS=("$ORCH_ID")
 
@@ -637,54 +637,57 @@ show_installed_summary() {
 }
 
 show_ecosystem_suggestions() {
-  local remaining_rec=()
-  local remaining_opt=()
+  local all_selected=true
   local id
-  for id in "${RECOMMENDED_IDS[@]}"; do
-    is_in_selected "$id" || remaining_rec+=("$id")
+  for id in "${ALL_ACTIVE_IDS[@]}"; do
+    if ! is_in_selected "$id"; then
+      all_selected=false
+      break
+    fi
   done
-  for id in "${OPTIONAL_IDS[@]}"; do
-    is_in_selected "$id" || remaining_opt+=("$id")
-  done
-
-  if [[ ${#remaining_rec[@]} -eq 0 && ${#remaining_opt[@]} -eq 0 ]]; then
+  if [[ "$all_selected" == true ]]; then
     return 0
   fi
 
-  printf "\n${C_BOLD}Suggested blu Ecosystem Skills:${C_RESET}\n"
-  for id in "${remaining_rec[@]}"; do
-    printf "  ${C_GREEN}[recommended]${C_RESET} %-10s — %s\n" "$id" "${SKILL_REC_NOTE[$id]}"
-  done
-  for id in "${remaining_opt[@]}"; do
-    printf "  ${C_YELLOW}[optional]${C_RESET}    %-10s — %s\n" "$id" "${SKILL_REC_NOTE[$id]}"
+  printf "\n${C_BOLD}Available blu Ecosystem Skills:${C_RESET}\n"
+  for id in "${ALL_ACTIVE_IDS[@]}"; do
+    local tag_color="$C_YELLOW"
+    local tag_label="[optional]   "
+    if [[ "${SKILL_REC[$id]}" == "recommended" ]]; then
+      tag_color="$C_GREEN"
+      tag_label="[recommended]"
+    fi
+    local state=""
+    if is_in_selected "$id"; then
+      state=" [selected]"
+    fi
+    printf "  ${tag_color}%s${C_RESET} %-10s — %s%s\n" "$tag_label" "$id" "${SKILL_DESC[$id]}" "$state"
   done
 }
 
 show_followup_commands() {
+  local all_selected=true
+  local id
+  for id in "${ALL_ACTIVE_IDS[@]}"; do
+    if ! is_in_selected "$id"; then
+      all_selected=false
+      break
+    fi
+  done
+  if [[ "$all_selected" == true ]]; then
+    return 0
+  fi
+
   local scope_flag=""
   [[ "$SCOPE" != "global" ]] && scope_flag=" --scope $SCOPE"
   local agent_flag=""
   [[ "$AGENT" != "all" ]] && agent_flag=" --agent $AGENT"
 
-  local has_rem_rec=false
-  local id
-  for id in "${RECOMMENDED_IDS[@]}"; do
-    if ! is_in_selected "$id"; then
-      has_rem_rec=true
-      break
-    fi
-  done
-
-  printf "\n${C_BOLD}Install next with:${C_RESET}\n"
-  if [[ "$has_rem_rec" == true ]]; then
-    printf "  # Recommended skills (%s):\n" "${RECOMMENDED_IDS[*]}"
-    printf "  curl -fsSL %s/install.sh | bash -s -- --skills recommended%s%s\n" "$BLUORC_RAW_BASE" "$scope_flag" "$agent_flag"
-    printf "  # Or pick specific skills (e.g. add optional bluwus if you use Supabase):\n"
-    printf "  curl -fsSL %s/install.sh | bash -s -- --skills bluarc,bluger,bluwus%s%s\n" "$BLUORC_RAW_BASE" "$scope_flag" "$agent_flag"
-  else
-    printf "  # Optional skills (only if needed, e.g. bluwus for Supabase):\n"
-    printf "  curl -fsSL %s/install.sh | bash -s -- --skills %s%s%s\n" "$BLUORC_RAW_BASE" "$(IFS=,; echo "${OPTIONAL_IDS[*]}")" "$scope_flag" "$agent_flag"
-  fi
+  printf "\n${C_BOLD}Install more blu skills anytime:${C_RESET}\n"
+  printf "  # Install ALL active blu skills at once:\n"
+  printf "  curl -fsSL %s/install.sh | bash -s -- --skills all%s%s\n" "$BLUORC_RAW_BASE" "$scope_flag" "$agent_flag"
+  printf "  # Or install recommended skills only (%s):\n" "${RECOMMENDED_IDS[*]}"
+  printf "  curl -fsSL %s/install.sh | bash -s -- --skills recommended%s%s\n" "$BLUORC_RAW_BASE" "$scope_flag" "$agent_flag"
 }
 
 for skill_id in "${SELECTED_IDS[@]}"; do
@@ -746,6 +749,7 @@ if [[ "$SKILLS_EXPLICIT" == false && "$DRY_RUN" == false && "$NO_PROMPT" == fals
     done
     show_installed_summary
     show_ecosystem_suggestions
+    show_followup_commands
   else
     show_followup_commands
   fi
