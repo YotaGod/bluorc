@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0.0",
+  "ecosystem": "blu",
+  "orchestrator": {
+    "id": "bluorc",
+    "name": "BluOrc",
+    "version": "1.0.0",
+    "repo": "https://github.com/YotaGod/bluorc",
+    "branch": "main",
+    "raw_base": "https://raw.githubusercontent.com/YotaGod/bluorc/main",
+    "path": "skills/bluorc",
+    "description": "Unified installer and token-efficient runtime orchestrator for the blu AI coding skill ecosystem.",
+    "files": [
+      "SKILL.md"
+    ]
+  },
+  "skills": [
+    {
+      "id": "bluarc",
+      "name": "bluarc",
+      "status": "active",
+      "recommendation": "recommended",
+      "recommendation_note": "Core architecture memory & blueprint tracking for almost any codebase.",
+      "category": "architecture",
+      "description": "Persistent codebase architecture memory & hierarchical blueprint tracking.",
+      "repo": "https://github.com/YotaGod/bluArc",
+      "branch": "main",
+      "raw_base": "https://raw.githubusercontent.com/YotaGod/bluArc/main",
+      "path": "skills/bluarc",
+      "local_aliases": ["bluarc", "bluArc"],
+      "files": [
+        "SKILL.md",
+        "references/blueprint-template.md",
+        "references/mapping-rules.md",
+        "references/sub-blueprint-template.md",
+        "references/update-rules.md",
+        "references/validation-rules.md",
+        "references/zero-cli-prompt.md"
+      ]
+    },
+    {
+      "id": "bluger",
+      "name": "bluger",
+      "status": "active",
+      "recommendation": "recommended",
+      "recommendation_note": "Root-cause debugging & impact tracing useful across all languages and stacks.",
+      "category": "debugging",
+      "description": "Evidence-based root-cause debugging, regression investigation, and impact tracing.",
+      "repo": "https://github.com/YotaGod/bluger",
+      "branch": "main",
+      "raw_base": "https://raw.githubusercontent.com/YotaGod/bluger/main",
+      "path": "skills/bluger",
+      "local_aliases": ["bluger"],
+      "files": [
+        "SKILL.md",
+        "references/report-template.md",
+        "references/root-cause-workflow.md",
+        "references/stack-playbooks.md",
+        "references/zero-cli-prompt.md",
+        "scripts/README.md",
+        "scripts/bluger_cli.py",
+        "scripts/build-report.mjs",
+        "scripts/mcp_server.mjs",
+        "scripts/next-report-path.mjs",
+        "scripts/redact.mjs",
+        "scripts/validate-report.mjs"
+      ]
+    },
+    {
+      "id": "blupaw",
+      "name": "blupaw",
+      "status": "active",
+      "recommendation": "recommended",
+      "recommendation_note": "Multi-platform E2E UI testing for web, desktop, and mobile projects.",
+      "category": "testing",
+      "description": "Multi-platform end-to-end UI testing across web, desktop, and mobile.",
+      "repo": "https://github.com/YotaGod/blupaw",
+      "branch": "main",
+      "raw_base": "https://raw.githubusercontent.com/YotaGod/blupaw/main",
+      "path": "skills/blupaw",
+      "local_aliases": ["blupaw"],
+      "files": [
+        "SKILL.md",
+        "references/desktop-patterns.md",
+        "references/discovery-rules.md",
+        "references/mobile-patterns.md",
+        "references/report-template.md",
+        "references/web-patterns.md"
+      ]
+    },
+    {
+      "id": "bluapi",
+      "name": "bluapi",
+      "status": "active",
+      "recommendation": "recommended",
+      "recommendation_note": "Evidence-based REST, GraphQL, and OpenAPI endpoint testing.",
+      "category": "testing",
+      "description": "Evidence-based REST, GraphQL, and OpenAPI endpoint testing & verification.",
+      "repo": "https://github.com/YotaGod/bluapi",
+      "branch": "main",
+      "raw_base": "https://raw.githubusercontent.com/YotaGod/bluapi/main",
+      "path": "skills/bluapi",
+      "local_aliases": ["bluapi"],
+      "files": [
+        "SKILL.md",
+        "references/api-inventory-template.md",
+        "references/api-test-patterns.md",
+        "references/discovery-rules.md",
+        "references/frontend-crosscheck.md",
+        "references/report-template.md",
+        "references/zero-cli-prompt.md",
+        "scripts/README.md",
+        "scripts/aggregate-report.mjs",
+        "scripts/bluapi_cli.py",
+        "scripts/mcp_server.mjs",
+        "scripts/node-json-reporter.mjs",
+        "scripts/redact.mjs",
+        "scripts/render-report.mjs",
+        "scripts/runner-results.mjs",
+        "scripts/safety-preflight.mjs",
+        "scripts/validate-artifacts.mjs"
+      ]
+    },
+    {
+      "id": "bluwus",
+      "name": "bluwus",
+      "status": "active",
+      "recommendation": "optional",
+      "recommendation_note": "Optional — only needed if your project uses Supabase free-tier keep-alive.",
+      "category": "infrastructure",
+      "description": "Automated daily Supabase free-tier keep-alive via real INSERT/DELETE activity.",
+      "repo": "https://github.com/YotaGod/bluwus",
+      "branch": "main",
+      "raw_base": "https://raw.githubusercontent.com/YotaGod/bluwus/main",
+      "path": "skills/bluwus",
+      "local_aliases": ["bluwus"],
+      "files": [
+        "SKILL.md",
+        "references/ddl-template.sql",
+        "references/docs-template.md",
+        "references/workflow-template.yml"
+      ]
+    }
+  ]
+}

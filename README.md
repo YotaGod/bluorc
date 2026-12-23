@@ -1,0 +1,106 @@
+# BluOrc — Unified Entry Point for the `blu` Ecosystem
+
+[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](skills/bluorc/SKILL.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Standard](https://img.shields.io/badge/Agent%20Skills-Open%20Standard-purple.svg)](skills/bluorc/SKILL.md)
+
+**BluOrc** (`v1.0.0`) is the unified installer and token-efficient runtime orchestrator for the `blu` AI coding skill ecosystem. Instead of installing and loading every `blu*` skill manually, BluOrc provides a single installation entry point and a lightweight routing layer (`~250–350` tokens) that loads specialized skills strictly on demand.
+
+---
+
+## Quick Install (1-Line)
+
+### Linux / macOS (Bash)
+
+```bash
+# 1. Install BluOrc first (prompts interactively or prints recommended & optional blu skills)
+curl -fsSL https://raw.githubusercontent.com/YotaGod/bluorc/main/install.sh | bash
+
+# 2. Install BluOrc + all recommended skills (skips optional skills like bluwus)
+curl -fsSL https://raw.githubusercontent.com/YotaGod/bluorc/main/install.sh | bash -s -- --skills recommended
+
+# 3. Install specific skills into the current project and sync AGENTS.md / CLAUDE.md
+curl -fsSL https://raw.githubusercontent.com/YotaGod/bluorc/main/install.sh | bash -s -- --skills bluarc,bluger --scope project
+```
+
+### Windows (PowerShell)
+
+```powershell
+# 1. Install BluOrc first (prompts interactively or shows recommended & optional blu skills)
+irm https://raw.githubusercontent.com/YotaGod/bluorc/main/install.ps1 | iex
+
+# 2. Install BluOrc + all recommended skills into the current project
+.\install.ps1 --skills recommended --scope project --agent all
+
+# 3. Install all active skills (including optional bluwus for Supabase)
+.\install.ps1 --skills all --scope global --agent all
+```
+
+---
+
+## CLI Options
+
+Both `install.sh` and `install.ps1` read [`registry.json`](registry.json) (falling back to local sibling repositories during offline/development use) and always install `skills/bluorc/` alongside your selected active skills.
+
+| Flag | Values | Default | Description |
+| --- | --- | --- | --- |
+| `--skills` | `recommended`, `all`, `none`, `bluarc,blupaw,...` | *(guided)* | Skills to install alongside `bluorc`. When omitted, installs `bluorc` first and suggests remaining skills tagged `recommended` or `optional`. |
+| `--scope` | `global`, `project` | `global` | Target user home directories or the current repository. |
+| `--agent` | `all`, `codex`, `claude`, `antigravity` | `all` | Target AI coding agent directory layout. |
+| `--dry-run` | flag | `false` | Preview registry resolution, skill selection, and target paths without writing. |
+| `--upgrade` | flag | `false` | Safely overwrite existing `blu*` skill directories and remove stale files. |
+| `--no-prompt` | flag | `false` | Skip interactive follow-up prompt (useful for CI/automation). |
+| `--help` | flag | `false` | Show CLI usage and options. |
+
+> **Project Scope Integration:** When `--scope project` is used, the installer non-destructively inserts or updates a compact `<!-- bluorc:start --> ... <!-- bluorc:end -->` block inside `AGENTS.md` and `CLAUDE.md` so agents automatically route through `bluorc`.
+
+---
+
+## Ecosystem Skill Registry
+
+| Skill | Tier | Category | Description | Repository |
+| --- | --- | --- | --- | --- |
+| **`bluarc`** | `recommended` | Architecture | Persistent codebase architecture memory & hierarchical blueprint tracking (`skills/bluarc`). | [YotaGod/bluArc](https://github.com/YotaGod/bluArc) |
+| **`bluger`** | `recommended` | Debugging | Evidence-based root-cause debugging, regression investigation, and impact tracing (`skills/bluger`). | [YotaGod/bluger](https://github.com/YotaGod/bluger) |
+| **`blupaw`** | `recommended` | Testing | Multi-platform end-to-end UI testing across web, desktop, and mobile (`skills/blupaw`). | [YotaGod/blupaw](https://github.com/YotaGod/blupaw) |
+| **`bluapi`** | `recommended` | Testing | Evidence-based REST, GraphQL, and OpenAPI endpoint testing & verification (`skills/bluapi`). | [YotaGod/bluapi](https://github.com/YotaGod/bluapi) |
+| **`bluwus`** | `optional` | Infrastructure | Automated daily Supabase free-tier keep-alive via real `INSERT`/`DELETE` activity (`skills/bluwus`). Only needed if you use Supabase. | [YotaGod/bluwus](https://github.com/YotaGod/bluwus) |
+
+---
+
+## How Token-Efficient Orchestration Works
+
+[`skills/bluorc/SKILL.md`](skills/bluorc/SKILL.md) acts as a compact runtime router (~250–350 tokens) rather than loading multi-kilobyte skill instructions upfront:
+
+1. **Inventory Check:** Verifies which `blu*` skills are actually installed in the active project or global directories. Never invokes a skill that is not installed.
+2. **Skip Minor Edits:** Typo fixes, copy edits, comments, and minor styling tweaks bypass all `blu*` skills completely.
+3. **Architecture First:** For feature or structural changes, checks for `bluarc` and reads `blu-result/bluarc/codebase-map.md` (or legacy `.agents/codebase-map.md`) before touching code.
+4. **On-Demand Routing:** Loads only the single `SKILL.md` required for the current task:
+   - Bug, error, or failed test → `bluger` (verified via `blupaw` / `bluapi` when relevant)
+   - Web, desktop, or mobile E2E UI test → `blupaw`
+   - REST / GraphQL endpoint test → `bluapi`
+   - Supabase free-tier keep-alive setup → `bluwus`
+
+---
+
+## Repository Structure
+
+```text
+bluorc/
+├── registry.json           # Official blu ecosystem skill registry
+├── skills/
+│   └── bluorc/
+│       └── SKILL.md        # Compact (~250–350 token) runtime orchestrator skill
+├── install.sh              # Unified Linux/macOS Bash installer
+├── install.ps1             # Unified Windows PowerShell installer
+├── README.md               # Documentation & quick-start guide
+├── LICENSE                 # MIT License
+├── .gitattributes          # Cross-platform line-ending normalization
+└── .gitignore              # Local artifact and OS exclusions
+```
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE).

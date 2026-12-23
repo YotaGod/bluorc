@@ -1,0 +1,21 @@
+# Local blu reports & generated outputs
+blu-result/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Temporary & cache files
+*.log
+*.tmp
+*.bak
+.cache/
+__pycache__/
+*.pyc
+node_modules/
