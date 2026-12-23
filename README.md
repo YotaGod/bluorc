@@ -60,11 +60,11 @@ Both `install.sh` and `install.ps1` read [`registry.json`](registry.json) (falli
 
 | Skill | Tier | Category | Description | Repository |
 | --- | --- | --- | --- | --- |
-| **`bluarc`** | `recommended` | Architecture | Persistent codebase architecture memory & hierarchical blueprint tracking (`skills/bluarc`). | [YotaGod/bluArc](https://github.com/YotaGod/bluArc) |
-| **`bluger`** | `recommended` | Debugging | Evidence-based root-cause debugging, regression investigation, and impact tracing (`skills/bluger`). | [YotaGod/bluger](https://github.com/YotaGod/bluger) |
-| **`blupaw`** | `recommended` | Testing | Multi-platform end-to-end UI testing across web, desktop, and mobile (`skills/blupaw`). | [YotaGod/blupaw](https://github.com/YotaGod/blupaw) |
-| **`bluapi`** | `recommended` | Testing | Evidence-based REST, GraphQL, and OpenAPI endpoint testing & verification (`skills/bluapi`). | [YotaGod/bluapi](https://github.com/YotaGod/bluapi) |
-| **`bluwus`** | `optional` | Infrastructure | Automated daily Supabase free-tier keep-alive via real `INSERT`/`DELETE` activity (`skills/bluwus`). Only needed if you use Supabase. | [YotaGod/bluwus](https://github.com/YotaGod/bluwus) |
+| **`bluarc`** | `recommended` | Architecture | Memetakan struktur & arsitektur proyek agar AI paham konteks tanpa membaca ulang seluruh file (hemat token). | [YotaGod/bluArc](https://github.com/YotaGod/bluArc) |
+| **`bluger`** | `recommended` | Debugging | Mencari akar masalah (*root cause*) saat ada bug atau tes gagal dan memperbaikinya tanpa merusak fitur lain. | [YotaGod/bluger](https://github.com/YotaGod/bluger) |
+| **`blupaw`** | `recommended` | Testing | Menguji tampilan, tombol, dan alur pengguna secara otomatis (Web, Desktop, Mobile). | [YotaGod/blupaw](https://github.com/YotaGod/blupaw) |
+| **`bluapi`** | `recommended` | Testing | Menguji seluruh endpoint backend/API, validasi input, dan keamanan autentikasi. | [YotaGod/bluapi](https://github.com/YotaGod/bluapi) |
+| **`bluwus`** | `optional` | Infrastructure | Menjaga database Supabase free-tier tetap aktif otomatis setiap hari via GitHub Actions. *(Opsional: hanya jika pakai Supabase.)* | [YotaGod/bluwus](https://github.com/YotaGod/bluwus) |
 
 ---
 

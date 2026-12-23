@@ -64,6 +64,13 @@ Options:
   --help, -h
       Show this help message
 
+Available Skills:
+  [recommended] bluarc  — Memetakan struktur & arsitektur proyek agar AI paham konteks tanpa membaca ulang seluruh file (hemat token).
+  [recommended] bluger  — Mencari akar masalah (root cause) saat ada bug atau tes gagal dan memperbaikinya tanpa merusak fitur lain.
+  [recommended] blupaw  — Menguji tampilan, tombol, dan alur pengguna secara otomatis (Web, Desktop, Mobile).
+  [recommended] bluapi  — Menguji seluruh endpoint backend/API, validasi input, dan keamanan autentikasi.
+  [optional]    bluwus  — Menjaga database Supabase free-tier tetap aktif otomatis setiap hari via GitHub Actions.
+
 Repository:
   ${REPO_URL}
 EOF
@@ -522,7 +529,8 @@ install_skill() {
     else
       source_desc="remote (${SKILL_REPO[$skill_id]})"
     fi
-    log_info "Skill '$skill_id' [source: $source_desc]"
+    log_info "Skill '$skill_id' — ${SKILL_DESC[$skill_id]}"
+    printf "       source: %s\n" "$source_desc"
     while IFS= read -r target_dir; do
       [[ -z "$target_dir" ]] && continue
       if is_skill_owned_dir "$target_dir" "$skill_id" && [[ "$UPGRADE" == false ]]; then
@@ -536,7 +544,8 @@ install_skill() {
 
   source_desc="$(stage_skill_files "$skill_id")"
   stage_dir="$TMP_ROOT/stage-$skill_id"
-  log_info "Skill '$skill_id' [source: $source_desc]"
+  log_info "Skill '$skill_id' — ${SKILL_DESC[$skill_id]}"
+  printf "       source: %s\n" "$source_desc"
 
   while IFS= read -r target_dir; do
     [[ -z "$target_dir" ]] && continue
@@ -619,6 +628,14 @@ EOF
   log_ok "synced $file"
 }
 
+show_installed_summary() {
+  printf "\n${C_BOLD}Summary of Selected Skills:${C_RESET}\n"
+  local id
+  for id in "${SELECTED_IDS[@]}"; do
+    printf "  - %-10s — %s\n" "$id" "${SKILL_DESC[$id]}"
+  done
+}
+
 show_ecosystem_suggestions() {
   local remaining_rec=()
   local remaining_opt=()
@@ -696,6 +713,7 @@ if [[ "$SCOPE" == "project" ]]; then
   fi
 fi
 
+show_installed_summary
 # Show guided recommendations when additional blu skills haven't been selected yet
 show_ecosystem_suggestions
 
@@ -726,6 +744,7 @@ if [[ "$SKILLS_EXPLICIT" == false && "$DRY_RUN" == false && "$NO_PROMPT" == fals
     for (( idx=PREV_COUNT; idx<${#SELECTED_IDS[@]}; idx++ )); do
       install_skill "${SELECTED_IDS[$idx]}"
     done
+    show_installed_summary
     show_ecosystem_suggestions
   else
     show_followup_commands

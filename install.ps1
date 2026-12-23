@@ -60,6 +60,13 @@ Options:
   --help, -Help, -h
       Show this help message
 
+Available Skills:
+  [recommended] bluarc  - Memetakan struktur & arsitektur proyek agar AI paham konteks tanpa membaca ulang seluruh file (hemat token).
+  [recommended] bluger  - Mencari akar masalah (root cause) saat ada bug atau tes gagal dan memperbaikinya tanpa merusak fitur lain.
+  [recommended] blupaw  - Menguji tampilan, tombol, dan alur pengguna secara otomatis (Web, Desktop, Mobile).
+  [recommended] bluapi  - Menguji seluruh endpoint backend/API, validasi input, dan keamanan autentikasi.
+  [optional]    bluwus  - Menjaga database Supabase free-tier tetap aktif otomatis setiap hari via GitHub Actions.
+
 Repository:
   $RepoUrl
 "@
@@ -318,10 +325,13 @@ Repository:
             $Entry = $SkillMap[$SkillId]
             $Targets = @(Get-TargetsForSkill -SkillId $SkillId)
 
+            $SkillDesc = if ($Entry.description) { $Entry.description } else { "" }
+
             if ($DryRun) {
                 $LocalDir = Find-LocalSkillDir -Entry $Entry
                 $SourceDesc = if ($LocalDir) { "local ($LocalDir)" } else { "remote ($($Entry.repo))" }
-                Write-Output "[info] Skill '$SkillId' [source: $SourceDesc]"
+                Write-Output "[info] Skill '$SkillId' - $SkillDesc"
+                Write-Output "       source: $SourceDesc"
                 foreach ($TargetDir in $Targets) {
                     if ((Test-SkillOwnedDir -Dir $TargetDir -SkillId $SkillId) -and (-not $Upgrade)) {
                         Write-Output "[skip]   $TargetDir already installed (use --upgrade to overwrite)"
@@ -334,7 +344,8 @@ Repository:
 
             $Staged = Stage-SkillFiles -Entry $Entry
             $StageDir = $Staged.StageDir
-            Write-Output "[info] Skill '$SkillId' [source: $($Staged.Source)]"
+            Write-Output "[info] Skill '$SkillId' - $SkillDesc"
+            Write-Output "       source: $($Staged.Source)"
 
             foreach ($TargetDir in $Targets) {
                 $AbsTarget = Resolve-PSPathSafe $TargetDir
@@ -369,6 +380,15 @@ Repository:
                     throw
                 }
                 Write-Output "[ok]     installed -> $TargetDir"
+            }
+        }
+
+        function Show-InstalledSummary {
+            Write-Output ""
+            Write-Output "Summary of Selected Skills:"
+            foreach ($id in $script:SelectedIds) {
+                $desc = if ($SkillMap[$id].description) { $SkillMap[$id].description } else { "" }
+                Write-Output ("  - {0,-10} - {1}" -f $id, $desc)
             }
         }
 
@@ -474,6 +494,7 @@ Repository:
         }
 
         # 5. Guided ecosystem recommendations & optional interactive install
+        Show-InstalledSummary
         Show-EcosystemSuggestions
 
         $IsInteractive = (-not $DryRun) -and (-not $NoPrompt) -and [Environment]::UserInteractive -and (-not [Console]::IsInputRedirected) -and (-not [Console]::IsOutputRedirected)
@@ -499,6 +520,7 @@ Repository:
                 for ($idx = $PrevCount; $idx -lt $script:SelectedIds.Count; $idx++) {
                     Install-OneSkill -SkillId $script:SelectedIds[$idx]
                 }
+                Show-InstalledSummary
                 Show-EcosystemSuggestions
             } else {
                 Show-FollowupCommands

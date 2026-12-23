@@ -19,12 +19,13 @@ Before calling any `blu*` skill, verify which `blu*` folders actually exist in p
 If the task is only a typo, text/copy tweak, comment, or minor styling edit, handle it directly without loading any `blu*` skill.
 
 ## Step 3 — Architecture First
-When changing features, contracts, or structure, check if `bluarc` is installed.
-- If present, read `blu-result/bluarc/codebase-map.md` (fallback: `.agents/codebase-map.md`) first and sync it via `bluarc` after structural edits.
+When changing features, contracts, or structure, check if `bluarc` is installed:
+- `bluarc` — Memetakan struktur & arsitektur proyek agar AI paham konteks tanpa membaca ulang seluruh file (hemat token).
+- Read `blu-result/bluarc/codebase-map.md` (fallback: `.agents/codebase-map.md`) first and sync via `bluarc` after structural edits.
 
 ## Step 4 — On-Demand Routing
-Load ONLY the matching `SKILL.md`:
-- **Bug, error, or failed test** → `bluger` (verify fix with `blupaw` or `bluapi` if relevant).
-- **UI, browser, desktop, or mobile E2E test** → `blupaw`.
-- **Endpoint, REST, or GraphQL API test** → `bluapi`.
-- **Supabase free-tier keep-alive setup** → `bluwus`.
+Load ONLY the matching `SKILL.md` (and summarize clearly when listing skills to the user):
+- `bluger` — Mencari akar masalah (*root cause*) saat ada bug atau tes gagal dan memperbaikinya tanpa merusak fitur lain. *(Verify fix with `blupaw`/`bluapi` if relevant.)*
+- `blupaw` — Menguji tampilan, tombol, dan alur pengguna secara otomatis (Web, Desktop, Mobile).
+- `bluapi` — Menguji seluruh endpoint backend/API, validasi input, dan keamanan autentikasi.
+- `bluwus` — Menjaga database Supabase free-tier tetap aktif otomatis setiap hari via GitHub Actions. *(Optional: only for Supabase projects.)*
