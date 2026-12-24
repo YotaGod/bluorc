@@ -140,6 +140,145 @@
         "references/docs-template.md",
         "references/workflow-template.yml"
       ]
+    },
+    {
+      "id": "antislop",
+      "name": "antislop",
+      "status": "active",
+      "recommendation": "recommended",
+      "recommendation_note": "Filter wajib anti-AI-slop (40 aturan, Liveliness Toolkit, Delivery Gate) untuk desain UI, copywriting, dan komentar kode (by miqdadbadjuber).",
+      "category": "quality",
+      "description": "Filter wajib anti-AI-slop (40 aturan, Liveliness Toolkit, Delivery Gate) untuk desain UI, copywriting, dan komentar kode (by miqdadbadjuber).",
+      "repo": "https://github.com/miqdadbadjuber/anti-slop",
+      "branch": "main",
+      "raw_base": "https://raw.githubusercontent.com/miqdadbadjuber/anti-slop/main",
+      "path": "skills/antislop",
+      "local_aliases": ["anti-slop", "antislop"],
+      "files": [
+        "SKILL.md",
+        "VERSION"
+      ]
+    },
+    {
+      "id": "antislop-ui",
+      "name": "antislop-ui",
+      "status": "active",
+      "recommendation": "recommended",
+      "recommendation_note": "Pendalaman anti-slop untuk UI & visual: warna, layout, komponen, motion, dan performa web (by miqdadbadjuber).",
+      "category": "design",
+      "description": "Pendalaman anti-slop untuk UI & visual: warna, layout, komponen, motion, dan performa web (by miqdadbadjuber).",
+      "repo": "https://github.com/miqdadbadjuber/anti-slop",
+      "branch": "main",
+      "raw_base": "https://raw.githubusercontent.com/miqdadbadjuber/anti-slop/main",
+      "path": "skills/antislop-ui",
+      "local_aliases": ["anti-slop", "antislop"],
+      "files": [
+        "SKILL.md",
+        "LICENSE-web-quality-skills",
+        "references/CORE-WEB-VITALS.md",
+        "references/WEB-BASELINE.md"
+      ]
+    },
+    {
+      "id": "antislop-copywriting",
+      "name": "antislop-copywriting",
+      "status": "active",
+      "recommendation": "recommended",
+      "recommendation_note": "Pendalaman anti-slop untuk copy & teks: headline, CTA, tone, dan anti-pola tulisan AI (by miqdadbadjuber).",
+      "category": "design",
+      "description": "Pendalaman anti-slop untuk copy & teks: headline, CTA, tone, dan anti-pola tulisan AI (by miqdadbadjuber).",
+      "repo": "https://github.com/miqdadbadjuber/anti-slop",
+      "branch": "main",
+      "raw_base": "https://raw.githubusercontent.com/miqdadbadjuber/anti-slop/main",
+      "path": "skills/antislop-copywriting",
+      "local_aliases": ["anti-slop", "antislop"],
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "antislop-human",
+      "name": "antislop-human",
+      "status": "active",
+      "recommendation": "recommended",
+      "recommendation_note": "Pendalaman anti-slop untuk aksesibilitas manusia: kontras WCAG, navigasi keyboard, focus, dan state UI (by miqdadbadjuber).",
+      "category": "design",
+      "description": "Pendalaman anti-slop untuk aksesibilitas manusia: kontras WCAG, navigasi keyboard, focus, dan state UI (by miqdadbadjuber).",
+      "repo": "https://github.com/miqdadbadjuber/anti-slop",
+      "branch": "main",
+      "raw_base": "https://raw.githubusercontent.com/miqdadbadjuber/anti-slop/main",
+      "path": "skills/antislop-human",
+      "local_aliases": ["anti-slop", "antislop"],
+      "files": [
+        "SKILL.md",
+        "LICENSE-web-quality-skills",
+        "contrast-check.py",
+        "contrast-mcp.py",
+        "references/A11Y-PATTERNS.md",
+        "references/WCAG.md"
+      ]
+    },
+    {
+      "id": "antislop-layoutmobile",
+      "name": "antislop-layoutmobile",
+      "status": "active",
+      "recommendation": "recommended",
+      "recommendation_note": "Pendalaman anti-slop untuk layout responsif & mobile: breakpoint, grid, overflow, dan tap target (by miqdadbadjuber).",
+      "category": "design",
+      "description": "Pendalaman anti-slop untuk layout responsif & mobile: breakpoint, grid, overflow, dan tap target (by miqdadbadjuber).",
+      "repo": "https://github.com/miqdadbadjuber/anti-slop",
+      "branch": "main",
+      "raw_base": "https://raw.githubusercontent.com/miqdadbadjuber/anti-slop/main",
+      "path": "skills/antislop-layoutmobile",
+      "local_aliases": ["anti-slop", "antislop"],
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "antislop-code",
+      "name": "antislop-code",
+      "status": "active",
+      "recommendation": "recommended",
+      "recommendation_note": "Kebersihan komentar kode: hapus komentar AI-slop yang generik/berlebihan tanpa mengubah logika kode (by miqdadbadjuber).",
+      "category": "quality",
+      "description": "Kebersihan komentar kode: hapus komentar AI-slop yang generik/berlebihan tanpa mengubah logika kode (by miqdadbadjuber).",
+      "repo": "https://github.com/miqdadbadjuber/anti-slop",
+      "branch": "main",
+      "raw_base": "https://raw.githubusercontent.com/miqdadbadjuber/anti-slop/main",
+      "path": "skills/antislop-code",
+      "local_aliases": ["anti-slop", "antislop"],
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "antislop-pixel",
+      "name": "antislop-pixel",
+      "status": "active",
+      "recommendation": "optional",
+      "recommendation_note": "Optional — Reproduksi UI 1:1 atau ekstraksi design.md terukur dari screenshot, live link, atau rekaman layar (by miqdadbadjuber).",
+      "category": "design",
+      "description": "Reproduksi UI 1:1 atau ekstraksi design.md terukur dari screenshot, live link, atau rekaman layar (by miqdadbadjuber).",
+      "repo": "https://github.com/miqdadbadjuber/anti-slop",
+      "branch": "main",
+      "raw_base": "https://raw.githubusercontent.com/miqdadbadjuber/anti-slop/main",
+      "path": "skills/antislop-pixel",
+      "local_aliases": ["anti-slop", "antislop"],
+      "files": [
+        "SKILL.md",
+        "requirements.txt",
+        "scripts/capture.py",
+        "scripts/diff.py",
+        "scripts/doctor.py",
+        "scripts/freeze.py",
+        "scripts/gate.py",
+        "scripts/measure.py",
+        "scripts/record.py",
+        "scripts/render.py",
+        "scripts/shots.py",
+        "scripts/spec.py"
+      ]
     }
   ]
 }

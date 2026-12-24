@@ -65,17 +65,25 @@ Both `install.sh` and `install.ps1` read [`registry.json`](registry.json) (falli
 | **`blupaw`** | `recommended` | Testing | Menguji tampilan, tombol, dan alur pengguna secara otomatis (Web, Desktop, Mobile). | [YotaGod/blupaw](https://github.com/YotaGod/blupaw) |
 | **`bluapi`** | `recommended` | Testing | Menguji seluruh endpoint backend/API, validasi input, dan keamanan autentikasi. | [YotaGod/bluapi](https://github.com/YotaGod/bluapi) |
 | **`bluwus`** | `optional` | Infrastructure | Menjaga database Supabase free-tier tetap aktif otomatis setiap hari via GitHub Actions. *(Opsional: hanya jika pakai Supabase.)* | [YotaGod/bluwus](https://github.com/YotaGod/bluwus) |
+| **`antislop`** | `recommended` | Quality / Filter | Filter wajib anti-AI-slop (40 aturan, Liveliness Toolkit, Delivery Gate) untuk desain UI, copywriting, dan komentar kode. | [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) |
+| **`antislop-ui`** | `recommended` | Design | Pendalaman anti-slop untuk UI & visual: warna, layout, komponen, motion, dan performa web. | [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) |
+| **`antislop-copywriting`** | `recommended` | Design | Pendalaman anti-slop untuk copy & teks: headline, CTA, tone, dan anti-pola tulisan AI. | [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) |
+| **`antislop-human`** | `recommended` | Design | Pendalaman anti-slop untuk aksesibilitas manusia: kontras WCAG, navigasi keyboard, focus, dan state UI. | [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) |
+| **`antislop-layoutmobile`** | `recommended` | Design | Pendalaman anti-slop untuk layout responsif & mobile: breakpoint, grid, overflow, dan tap target. | [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) |
+| **`antislop-code`** | `recommended` | Quality | Kebersihan komentar kode: hapus komentar AI-slop yang generik/berlebihan tanpa mengubah logika kode. | [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) |
+| **`antislop-pixel`** | `optional` | Design | Reproduksi UI 1:1 atau ekstraksi `design.md` terukur dari screenshot, live link, atau rekaman layar. | [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) |
 
 ---
 
 ## How Token-Efficient Orchestration Works
 
-[`skills/bluorc/SKILL.md`](skills/bluorc/SKILL.md) acts as a compact runtime router (~250–350 tokens) rather than loading multi-kilobyte skill instructions upfront:
+[`skills/bluorc/SKILL.md`](skills/bluorc/SKILL.md) acts as a compact runtime router rather than loading multi-kilobyte skill instructions upfront:
 
-1. **Inventory Check:** Verifies which `blu*` skills are actually installed in the active project or global directories. Never invokes a skill that is not installed.
-2. **Skip Minor Edits:** Typo fixes, copy edits, comments, and minor styling tweaks bypass all `blu*` skills completely.
+1. **Inventory Check:** Verifies which `blu*` and `antislop*` skills are actually installed in the active project or global directories. Never invokes a skill that is not installed.
+2. **Skip Minor Edits (With Anti-Slop Exception):** Typo fixes and trivial non-structural tweaks bypass heavy `blu*` workflow skills, **except** `antislop*` still applies whenever the edit touches UI/design, user-facing copy, or code comments.
 3. **Architecture First:** For feature or structural changes, checks for `bluarc` and reads `blu-result/bluarc/codebase-map.md` (or legacy `.agents/codebase-map.md`) before touching code.
-4. **On-Demand Routing:** Loads only the single `SKILL.md` required for the current task:
+4. **Mandatory Anti-Slop Gate:** Whenever designing, building, editing, or reviewing UI, copywriting, accessibility, mobile layouts, code comments, or pixel clones, **always** loads `antislop` (plus matching `antislop-*` skills), resolves its mode, settles direction (`DESIGN.md` / Design Read), and passes its Delivery Gate before shipping.
+5. **On-Demand Routing:** Loads only the single `SKILL.md` required for the current task:
    - Bug, error, or failed test → `bluger` (verified via `blupaw` / `bluapi` when relevant)
    - Web, desktop, or mobile E2E UI test → `blupaw`
    - REST / GraphQL endpoint test → `bluapi`

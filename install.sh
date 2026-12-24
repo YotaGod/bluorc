@@ -65,11 +65,18 @@ Options:
       Show this help message
 
 Available Skills:
-  [recommended] bluarc  — Memetakan struktur & arsitektur proyek agar AI paham konteks tanpa membaca ulang seluruh file (hemat token).
-  [recommended] bluger  — Mencari akar masalah (root cause) saat ada bug atau tes gagal dan memperbaikinya tanpa merusak fitur lain.
-  [recommended] blupaw  — Menguji tampilan, tombol, dan alur pengguna secara otomatis (Web, Desktop, Mobile).
-  [recommended] bluapi  — Menguji seluruh endpoint backend/API, validasi input, dan keamanan autentikasi.
-  [optional]    bluwus  — Menjaga database Supabase free-tier tetap aktif otomatis setiap hari via GitHub Actions.
+  [recommended] bluarc               — Memetakan struktur & arsitektur proyek agar AI paham konteks tanpa membaca ulang seluruh file (hemat token).
+  [recommended] bluger               — Mencari akar masalah (root cause) saat ada bug atau tes gagal dan memperbaikinya tanpa merusak fitur lain.
+  [recommended] blupaw               — Menguji tampilan, tombol, dan alur pengguna secara otomatis (Web, Desktop, Mobile).
+  [recommended] bluapi               — Menguji seluruh endpoint backend/API, validasi input, dan keamanan autentikasi.
+  [recommended] antislop             — Filter wajib anti-AI-slop untuk desain UI, copywriting, dan komentar kode (by miqdadbadjuber).
+  [recommended] antislop-ui          — Pendalaman anti-slop untuk UI & visual: warna, layout, komponen, motion, performa web.
+  [recommended] antislop-copywriting — Pendalaman anti-slop untuk copy & teks: headline, CTA, tone, anti-pola tulisan AI.
+  [recommended] antislop-human       — Pendalaman anti-slop untuk aksesibilitas manusia: kontras WCAG, keyboard, focus, state.
+  [recommended] antislop-layoutmobile— Pendalaman anti-slop untuk layout responsif & mobile: breakpoint, grid, overflow, tap target.
+  [recommended] antislop-code        — Kebersihan komentar kode: hapus komentar AI-slop generik tanpa mengubah logika kode.
+  [optional]    bluwus               — Menjaga database Supabase free-tier tetap aktif otomatis setiap hari via GitHub Actions.
+  [optional]    antislop-pixel       — Reproduksi UI 1:1 atau ekstraksi design.md terukur dari screenshot/live link/rekaman layar.
 
 Repository:
   ${REPO_URL}
@@ -595,8 +602,9 @@ sync_bluorc_block() {
   block=$(cat <<EOF
 <!-- bluorc:start -->
 ## BluOrc — Ecosystem Orchestrator
-- Before non-trivial coding, debugging, API, UI, or Supabase tasks, read \`${skill_ref}\` and follow its 4-step routing rules.
-- Skip \`blu*\` skills for minor typo, text, or styling edits, and never call a \`blu*\` skill that is not installed.
+- Before non-trivial coding, debugging, API, UI, or Supabase tasks, read \`${skill_ref}\` and follow its 5-step routing rules.
+- **Anti-Slop Mandatory:** Whenever designing, building, editing, or reviewing UI/web, user-facing copy, accessibility, mobile layouts, code comments, or pixel clones, **always** load \`antislop\` (and matching \`antislop-*\` skills if installed) and pass its Delivery Gate before shipping.
+- Skip heavy \`blu*\` workflow skills for minor typo/single-line edits, and never call a skill that is not installed.
 <!-- bluorc:end -->
 EOF
 )
